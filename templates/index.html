@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PromptBot — AI Chatbot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <div id="app">
+
+    <aside id="sidebar">
+      <div id="logo">
+        <div id="logo-icon">⬡</div>
+        <span>PromptBot</span>
+      </div>
+
+      <div id="mode-section">
+        <p class="sidebar-label">PROMPT MODE</p>
+        <div id="mode-list">
+          <button class="mode-btn active" data-mode="general">
+            <span class="mode-icon">◈</span>
+            <div>
+              <strong>General</strong>
+              <small>Balanced responses</small>
+            </div>
+          </button>
+          <button class="mode-btn" data-mode="explain">
+            <span class="mode-icon">◉</span>
+            <div>
+              <strong>Explain</strong>
+              <small>Summary + analogy</small>
+            </div>
+          </button>
+          <button class="mode-btn" data-mode="code">
+            <span class="mode-icon">◧</span>
+            <div>
+              <strong>Code Helper</strong>
+              <small>Code + explanation</small>
+            </div>
+          </button>
+          <button class="mode-btn" data-mode="concise">
+            <span class="mode-icon">◌</span>
+            <div>
+              <strong>Concise</strong>
+              <small>1-2 sentences only</small>
+            </div>
+          </button>
+          <button class="mode-btn" data-mode="creative">
+            <span class="mode-icon">◎</span>
+            <div>
+              <strong>Creative</strong>
+              <small>Witty &amp; playful</small>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div id="sidebar-footer">
+        <div id="status-dot"></div>
+        <span>Gemini API connected</span>
+      </div>
+    </aside>
+
+    <main id="chat-area">
+
+      <header id="chat-header">
+        <div>
+          <h1>PromptBot</h1>
+          <span id="current-mode-label">General Assistant</span>
+        </div>
+        <button id="clear-btn" title="Clear chat">↺ Clear</button>
+      </header>
+
+      <div id="messages">
+        <div class="msg bot">
+          <div class="av">PB</div>
+          <div class="bubble">
+            Hello! I'm PromptBot — a chatbot built with structured prompt engineering techniques.<br><br>
+            Select a mode from the sidebar to change how I respond, then type your message below.
+          </div>
+        </div>
+      </div>
+
+      <div id="input-area">
+        <div id="input-wrap">
+          <textarea id="user-input" placeholder="Ask me anything…" rows="1"></textarea>
+          <button id="send-btn">Send ↗</button>
+        </div>
+        <p id="hint">Enter to send · Shift+Enter for new line</p>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
